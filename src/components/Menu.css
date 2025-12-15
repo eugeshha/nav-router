@@ -1,0 +1,64 @@
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: rgba(46, 30, 54, 0.86);
+  backdrop-filter: blur(6px);
+  padding: 0 24px;
+  margin: 0;
+  list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.menu__item {
+  flex: 1 1 0;
+  display: block;
+  text-align: center;
+  padding: 22px 18px;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.8px;
+  transition: all 0.3s ease;
+  position: relative;
+  border-bottom: 4px solid transparent; /* чтобы верстка не прыгала */
+}
+
+.menu__item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.menu__item-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom-color: transparent; /* линию рисуем псевдоэлементом */
+}
+
+.menu__item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: transparent;
+}
+
+.menu__item-active::after {
+  background: #4caf50;
+}
+
+@media (max-width: 900px) {
+  .menu {
+    padding: 0 12px;
+  }
+
+  .menu__item {
+    font-size: 14px;
+    padding: 18px 10px;
+  }
+}
